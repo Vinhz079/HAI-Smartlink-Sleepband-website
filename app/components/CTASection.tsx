@@ -18,115 +18,128 @@ const CTASection = () => {
   ];
 
   return (
-    <section id="pricing" className="py-20 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 relative overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
+    <section id="pricing" className="py-20 relative overflow-hidden bg-cover bg-center bg-no-repeat" style={{backgroundImage: "url('/images/CTA-section-background.jpg')"}}>
+      {/* Background overlay for better text readability */}
+      <div className="absolute inset-0 bg-black/30"></div>
 
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 drop-shadow-lg">
             Sẵn sàng cải thiện giấc ngủ?
           </h2>
-          <p className="text-xl text-white/90 max-w-2xl mx-auto">
+          <p className="text-xl md:text-2xl text-white/95 max-w-3xl mx-auto drop-shadow-md">
             Tham gia cùng hàng nghìn người dùng đã cải thiện chất lượng cuộc sống của họ
           </p>
         </div>
 
-        {/* Pricing Card */}
-        <div className="bg-white rounded-3xl p-8 md:p-12 shadow-2xl mb-12 max-w-2xl mx-auto">
-          {/* Popular badge */}
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-4 py-2 rounded-full text-sm font-semibold mb-6">
-            <span>⭐</span>
-            <span>Phổ biến nhất</span>
-          </div>
-
-          {/* Price */}
-          <div className="mb-8">
-            <div className="flex items-baseline gap-2 mb-2">
-              <span className="text-5xl md:text-6xl font-bold text-gray-900">299.000đ</span>
-              <span className="text-gray-600 text-lg">/tháng</span>
-            </div>
-            <p className="text-gray-600">Hoặc 2.990.000đ/năm (tiết kiệm 20%)</p>
-          </div>
-
-          {/* Features list */}
-          <div className="space-y-4 mb-8">
-            {features.map((feature, i) => (
-              <div key={i} className="flex items-start gap-3">
-                <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Check className="w-4 h-4 text-green-600" />
-                </div>
-                <span className="text-gray-700">{feature}</span>
+        {/* Product Introduction Section */}
+        <div className="bg-black/20 backdrop-blur-md rounded-3xl p-8 md:p-12 max-w-5xl mx-auto shadow-2xl border border-white/10">
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            {/* Product Image */}
+            <div className="order-2 md:order-1">
+              <div className="relative">
+                <div className="absolute -inset-4 bg-gradient-to-r rounded-3xl blur-lg opacity-30"></div>
+                <img
+                  src="/images/CTA-section-product.png"
+                  alt="HAI Smartlink - Giải pháp theo dõi giấc ngủ thông minh"
+                  className="relative w-full h-auto rounded-2xl shadow-2xl"
+                />
               </div>
-            ))}
-          </div>
+            </div>
 
-          {/* CTA Button */}
-          <button className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-4 rounded-xl font-semibold text-lg hover:shadow-xl transition-all hover:scale-105">
-            Bắt đầu dùng thử miễn phí 7 ngày
-          </button>
-          
-          <p className="text-sm text-gray-500 mt-4 text-center">
-            Không cần thẻ tín dụng • Hủy bất cứ lúc nào
-          </p>
+            {/* Product Description */}
+            <div className="order-1 md:order-2 text-white">
+              <h3 className="text-3xl md:text-4xl font-bold mb-6">
+                HAI Smartlink - Thiết bị theo dõi giấc ngủ
+              </h3>
+              <p className="text-lg text-white/90 mb-6">
+                Thiết bị đeo tiên tiến tích hợp công nghệ EMG/sEMG để theo dõi và phân tích giấc ngủ chi tiết, giúp bạn hiểu rõ hơn về chất lượng giấc ngủ của mình.
+              </p>
 
-          {/* Money back guarantee */}
-          <div className="mt-8 pt-8 border-t border-gray-200">
-            <div className="flex items-center justify-center gap-3 text-gray-700">
-              <Shield className="w-5 h-5 text-green-600" />
-              <span className="font-semibold">Đảm bảo hoàn tiền 30 ngày</span>
+              <div className="space-y-4 mb-8">
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Check className="w-4 h-4 text-white" />
+                  </div>
+                  <span className="text-white/90">Theo dõi EMG/sEMG 24/7 chính xác</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Check className="w-4 h-4 text-white" />
+                  </div>
+                  <span className="text-white/90">Phân tích AI cá nhân hóa</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Check className="w-4 h-4 text-white" />
+                  </div>
+                  <span className="text-white/90">Pin sử dụng lên đến 7 ngày</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Check className="w-4 h-4 text-white" />
+                  </div>
+                  <span className="text-white/90">Kháng nước IP68</span>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                <button className="bg-white text-black py-3 px-8 rounded-xl font-semibold hover:bg-gray-100 transition-all hover:scale-105">
+                  Đặt mua
+                </button>
+                <button className="border-2 border-white/30 text-white py-3 px-8 rounded-xl font-semibold hover:bg-white/10 transition-all">
+                  Xem video demo
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Trust badges */}
-        <div className="grid md:grid-cols-3 gap-6 text-white/90">
-          <div className="flex items-center gap-4 bg-white/10 backdrop-blur-sm rounded-2xl p-6">
-            <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-              <Shield className="w-6 h-6 text-white" />
+        <div className="mt-16 grid md:grid-cols-3 gap-8 text-white">
+          <div className="flex items-center gap-4 bg-white/15 backdrop-blur-lg rounded-2xl p-6 shadow-xl border border-white/20 hover:bg-white/20 transition-all duration-300">
+            <div className="w-14 h-14 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
+              <Shield className="w-7 h-7 text-white" />
             </div>
             <div>
-              <p className="font-semibold text-white mb-1">Bảo mật tuyệt đối</p>
-              <p className="text-sm text-white/80">Dữ liệu được mã hóa end-to-end</p>
+              <p className="font-bold text-white text-lg mb-1">Bảo mật tuyệt đối</p>
+              <p className="text-sm text-white/90">Dữ liệu được mã hóa end-to-end</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 bg-white/10 backdrop-blur-sm rounded-2xl p-6">
-            <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-              <RefreshCw className="w-6 h-6 text-white" />
+          <div className="flex items-center gap-4 bg-white/15 backdrop-blur-lg rounded-2xl p-6 shadow-xl border border-white/20 hover:bg-white/20 transition-all duration-300">
+            <div className="w-14 h-14 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
+              <RefreshCw className="w-7 h-7 text-white" />
             </div>
             <div>
-              <p className="font-semibold text-white mb-1">Hoàn tiền 100%</p>
-              <p className="text-sm text-white/80">Nếu không hài lòng trong 30 ngày</p>
+              <p className="font-bold text-white text-lg mb-1">Hoàn tiền 100%</p>
+              <p className="text-sm text-white/90">Nếu không hài lòng trong 30 ngày</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 bg-white/10 backdrop-blur-sm rounded-2xl p-6">
-            <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-              <Target className="w-6 h-6 text-white" />
+          <div className="flex items-center gap-4 bg-white/15 backdrop-blur-lg rounded-2xl p-6 shadow-xl border border-white/20 hover:bg-white/20 transition-all duration-300">
+            <div className="w-14 h-14 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
+              <Target className="w-7 h-7 text-white" />
             </div>
             <div>
-              <p className="font-semibold text-white mb-1">Kết quả rõ ràng</p>
-              <p className="text-sm text-white/80">Cải thiện giấc ngủ sau 2 tuần</p>
+              <p className="font-bold text-white text-lg mb-1">Kết quả rõ ràng</p>
+              <p className="text-sm text-white/90">Cải thiện giấc ngủ sau 2 tuần</p>
             </div>
           </div>
         </div>
 
         {/* FAQ quick links */}
-        <div className="mt-12 text-center text-white">
-          <p className="mb-4">Còn thắc mắc?</p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <a href="#faq" className="text-white/90 hover:text-white underline">
+        <div className="mt-20 text-center">
+          <p className="text-xl text-white font-semibold mb-6 drop-shadow-md">Bạn có những câu hỏi khác ?</p>
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <a href="#faq" className="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50">
               Xem câu hỏi thường gặp
             </a>
-            <span className="text-white/50">•</span>
-            <a href="#contact" className="text-white/90 hover:text-white underline">
+            <a href="#contact" className="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50">
               Liên hệ tư vấn
             </a>
-            <span className="text-white/50">•</span>
-            <a href="#demo" className="text-white/90 hover:text-white underline">
+            <a href="#demo" className="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50">
               Đặt lịch demo
             </a>
           </div>

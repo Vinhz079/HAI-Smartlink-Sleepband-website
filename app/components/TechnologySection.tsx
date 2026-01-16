@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Heart, Wind, Moon, Activity, Move, Volume2, Eye } from 'lucide-react';
+import { Heart, Wind, Moon, Activity, Move, Volume2, Eye, Target, Zap, Brain } from 'lucide-react';
 import Image from 'next/image';
 
 const TechnologySection = () => {
@@ -65,7 +65,7 @@ const TechnologySection = () => {
             </span>
           </h2>
           <p className="text-gray-600 max-w-3xl mx-auto">
-            5 Bằng sáng chế độc quyền của Mỹ được tích hợp vào thiết bị nhỏ gọn, tiện lợi - FRENZ™
+            Cảm biến thông minh và AI tiên tiến được tích hợp vào thiết bị nhỏ gọn, tiện lợi
           </p>
         </div>
 
@@ -202,24 +202,29 @@ const TechnologySection = () => {
             {
               title: 'Độ chính xác cao',
               description: 'Công nghệ cảm biến nano y tế đạt độ chính xác 99.5%',
-              gradient: 'from-cyan-500 to-blue-500'
+              gradient: 'from-cyan-500 to-blue-500',
+              icon: <Target className="w-6 h-6 text-white" />
             },
             {
               title: 'Theo dõi thời gian thực',
               description: 'Giám sát liên tục 24/7 với xử lý dữ liệu tức thời',
-              gradient: 'from-blue-500 to-indigo-500'
+              gradient: 'from-blue-500 to-indigo-500',
+              icon: <Activity className="w-6 h-6 text-white" />
             },
             {
               title: 'AI cá nhân hóa',
               description: 'Học hỏi từ dữ liệu của bạn để đưa ra gợi ý tối ưu',
-              gradient: 'from-indigo-500 to-purple-500'
+              gradient: 'from-indigo-500 to-purple-500',
+              icon: <Brain className="w-6 h-6 text-white" />
             }
           ].map((feature, index) => (
             <div
               key={index}
               className="bg-white rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-2xl transition-all duration-300 group"
             >
-              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${feature.gradient} mb-4 group-hover:scale-110 transition-transform`}></div>
+              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${feature.gradient} mb-4 group-hover:scale-110 transition-transform flex items-center justify-center`}>
+                {feature.icon}
+              </div>
               <h4 className="text-lg font-bold text-gray-900 mb-2">{feature.title}</h4>
               <p className="text-gray-600">{feature.description}</p>
             </div>
@@ -228,9 +233,12 @@ const TechnologySection = () => {
 
         {/* Technical Specs */}
         <div className="mt-16 bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 border border-gray-200">
-          <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">
+          {/* <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">
             Thông số kỹ thuật
-          </h3>
+          </h3> */}
+          <h2 className="text-4xl font-bold text-cyan-400 mb-8 flex justify-center">
+        Thông số kỹ thuật
+      </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { label: 'Thời lượng pin', value: '7-10 ngày', icon: '🔋' },

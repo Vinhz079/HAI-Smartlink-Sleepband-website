@@ -16,10 +16,10 @@ const SleepAppHomepage = () => {
       <Navigation />
       <HeroSection />
       <FeaturesSection />
+      <HowItWorks />    
       <TechnologySection />
-      <HowItWorks />      
       <CTASection />
-      <Testimonials />
+      {/* <Testimonials /> */}
 
       <Footer />
     </div>
