@@ -1,9 +1,29 @@
 'use client';
 
-import React from 'react';
-import { Check, Shield, RefreshCw, Target } from 'lucide-react';
+import React, { useState } from 'react';
+import { Check, Shield, RefreshCw, Target, Minus, Plus } from 'lucide-react';
+import { useCart } from '../contexts/CartContext';
 
 const CTASection = () => {
+  const [quantity, setQuantity] = useState(1);
+  const { addItem } = useCart();
+
+  const product = {
+    id: 'hai-smartlink-device',
+    name: 'HAI Smartlink - Thiết bị theo dõi giấc ngủ',
+    price: 2990000, // 2.99 million VND
+    image: `${process.env.NEXT_PUBLIC_DOMAIN || 'http://localhost:3000'}/images/CTA-section-product.png`
+  };
+
+  const handleAddToCart = () => {
+    addItem({
+      ...product,
+      quantity
+    });
+    // Reset quantity to 1 after adding
+    setQuantity(1);
+  };
+
   const features = [
     'Theo dõi giấc ngủ không giới hạn',
     'Phân tích AI chi tiết và cá nhân hóa',
@@ -22,7 +42,7 @@ const CTASection = () => {
       {/* Background overlay for better text readability */}
       <div className="absolute inset-0 bg-black/30"></div>
 
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
+      <div className="max-w-6xl mx-auto px-32 relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 drop-shadow-lg">
@@ -84,13 +104,45 @@ const CTASection = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-4">
-                <button className="bg-white text-black py-3 px-8 rounded-xl font-semibold hover:bg-gray-100 transition-all hover:scale-105">
-                  Đặt mua
-                </button>
-                <button className="border-2 border-white/30 text-white py-3 px-8 rounded-xl font-semibold hover:bg-white/10 transition-all">
-                  Xem video demo
-                </button>
+              <div className="space-y-4">
+                {/* Price Display */}
+                <div className="text-white">
+                  <p className="text-2xl font-bold">{product.price.toLocaleString('vi-VN')} VND</p>
+                  <p className="text-sm opacity-90">Giá chưa bao gồm thuế</p>
+                </div>
+
+                {/* Quantity Selector */}
+                <div className="flex items-center gap-4">
+                  <span className="text-white font-medium">Số lượng:</span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                      className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-lg flex items-center justify-center transition-colors"
+                    >
+                      <Minus className="w-5 h-5 text-white" />
+                    </button>
+                    <span className="w-12 text-center text-white font-semibold text-lg">{quantity}</span>
+                    <button
+                      onClick={() => setQuantity(quantity + 1)}
+                      className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-lg flex items-center justify-center transition-colors"
+                    >
+                      <Plus className="w-5 h-5 text-white" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <button
+                    onClick={handleAddToCart}
+                    className="bg-white text-black py-3 px-8 rounded-xl font-semibold hover:bg-gray-100 transition-all hover:scale-105 whitespace-nowrap"
+                  >
+                    Thêm vào giỏ hàng
+                  </button>
+                  <button className="border-2 border-white/30 text-white py-3 px-8 rounded-xl font-semibold hover:bg-white/10 transition-all whitespace-nowrap">
+                    Xem video
+                  </button>
+                </div>
               </div>
             </div>
           </div>

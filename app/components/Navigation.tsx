@@ -2,9 +2,49 @@
 
 import React, { useState, useEffect } from 'react';
 import { Moon, ShoppingCart } from 'lucide-react';
+import { useCart } from '../contexts/CartContext';
+import CartModal from './CartModal';
+import Link from 'next/link';
 
 const Navigation = () => {
   const [isScrolledPastHero, setIsScrolledPastHero] = useState(false);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isProcessingBuyNow, setIsProcessingBuyNow] = useState(false);
+  const { state } = useCart();
+
+  const handleBuyNow = async () => {
+    setIsProcessingBuyNow(true);
+    try {
+      // Create checkout session with default product (quantity: 1)
+      const defaultProduct = {
+        id: 'hai-smartlink-device',
+        name: 'HAI Smartlink - Thiết bị theo dõi giấc ngủ',
+        price: 2990000, // 2.99 million VND
+        image: `${process.env.NEXT_PUBLIC_DOMAIN || 'http://localhost:3000'}/images/CTA-section-product.png`,
+        quantity: 1
+      };
+
+      const response = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          items: [defaultProduct],
+        }),
+      });
+
+      const { url } = await response.json();
+      if (url) {
+        window.location.href = url;
+      }
+    } catch (error) {
+      console.error('Buy now error:', error);
+      alert('Có lỗi xảy ra khi xử lý thanh toán. Vui lòng thử lại.');
+    } finally {
+      setIsProcessingBuyNow(false);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,21 +60,24 @@ const Navigation = () => {
     <nav className={`fixed top-0 left-0 right-0 backdrop-blur-lg z-50 transition-all duration-300 ${isScrolledPastHero ? 'bg-white/90 border-b border-gray-100' : 'bg-transparent border-transparent'}`}>
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <Moon className={`w-8 h-8 transition-colors duration-300 ${isScrolledPastHero ? 'text-indigo-600' : 'text-white'}`} />
             <span className={`text-xl font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-900' : 'text-white'}`}>SleepWell</span>
-          </div>
+          </Link>
           <div className="hidden md:flex items-center gap-8">
+          <a href="/" className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}>
+              Trang chủ
+            </a>
             <a href="/product" className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}>
-              Đặt mua
+              Sản phẩm
             </a>
-            <a href="#features" className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}>
-              Tính năng
-            </a>
-            <a href="#reviews" className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}>
+            <Link href="/app" className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}>
+                Ứng dụng
+            </Link>
+            <a href="/review" className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}>
               Review
             </a>
-            <a href="#blog" className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}>
+            <a href="/blog" className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}>
               Blog
             </a>
             <a href="/about" className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}>
@@ -42,21 +85,60 @@ const Navigation = () => {
             </a>
           </div>
           <div className="hidden md:flex items-center gap-4">
-            <button className={`p-2 transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}>
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setIsCartOpen(true);
+              }}
+              type="button"
+              className={`relative p-2 transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}
+              aria-label="Open cart"
+            >
               <ShoppingCart className="w-6 h-6" />
+              {state.itemCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                  {state.itemCount > 99 ? '99+' : state.itemCount}
+                </span>
+              )}
             </button>
-            <button className="bg-white text-gray-900 px-6 py-2.5 rounded-full font-semibold border border-gray-300 hover:bg-gray-50 transition">
-              Mua ngay
+            <button
+              onClick={handleBuyNow}
+              disabled={isProcessingBuyNow}
+              className="bg-white text-gray-900 px-6 py-2.5 rounded-full font-semibold border border-gray-300 hover:bg-gray-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isProcessingBuyNow ? 'Đang xử lý...' : 'Mua ngay'}
             </button>
           </div>
-          {/* Mobile menu button */}
-          <button className={`md:hidden p-2 transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600' : 'text-white'}`}>
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
+          {/* Mobile menu - Cart and Menu buttons */}
+          <div className="md:hidden flex items-center gap-2">
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setIsCartOpen(true);
+              }}
+              type="button"
+              className={`relative p-2 transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}
+              aria-label="Open cart"
+            >
+              <ShoppingCart className="w-6 h-6" />
+              {state.itemCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                  {state.itemCount > 99 ? '99+' : state.itemCount}
+                </span>
+              )}
+            </button>
+            <button className={`p-2 transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600' : 'text-white'}`}>
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
+
+      <CartModal isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
     </nav>
   );
 };

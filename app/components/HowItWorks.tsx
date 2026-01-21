@@ -63,7 +63,7 @@ const HowItWorks = () => {
           backgroundRepeat: 'no-repeat'
         }}
       ></div>
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-32 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-lg">
             Cách hoạt động
