@@ -24,7 +24,7 @@ const HowItWorks = () => {
     {
       step: '02',
       title: 'Theo dõi giấc ngủ',
-      description: 'Đeo thiết bị hoặc đặt điện thoại cạnh giường, ứng dụng tự động theo dõi',
+      description: 'Đeo thiết bị và ứng dụng tự động theo dõi',
       icon: <Heart className="w-8 h-8" />,
       imagePlaceholder: (
         <div className="bg-gradient-to-br from-blue-100 to-cyan-100 rounded-2xl p-6 h-48 flex items-center justify-center">
@@ -79,11 +79,6 @@ const HowItWorks = () => {
               <div className="bg-white bg-opacity-95 backdrop-blur-sm p-8 rounded-2xl border border-white border-opacity-20 h-full hover:shadow-xl transition-all duration-300">
                 {/* Step number */}
                 <div className="text-5xl font-bold text-black-100 mb-4">{item.step}</div>
-                
-                {/* Icon */}
-                {/* <div className="bg-gradient-to-br from-blue-600 to-cyan-600 text-white p-4 rounded-xl inline-block mb-6 group-hover:scale-110 transition-transform">
-                  {item.icon}
-                </div> */}
 
                 {/* Image */}
                 <div className="mb-6">
@@ -119,9 +114,11 @@ const HowItWorks = () => {
           <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
             Từ phân tích chi tiết giấc ngủ đến trợ lý AI thông minh, SleepWell đồng hành cùng bạn mỗi đêm
           </p>
-          <button className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transition">
+          <a href="#technology">
+          <button className="bg-black text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transition hover:scale-105">
             Khám phá ngay
           </button>
+          </a>
         </div>
       </div>
     </section>

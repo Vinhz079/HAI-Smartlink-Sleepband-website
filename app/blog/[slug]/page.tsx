@@ -1,11 +1,11 @@
 'use client';
 
-import React, { use } from 'react';
+import React, { use, useState, useEffect } from 'react';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import Image from 'next/image';
 import Link from 'next/link';
-import { User, CalendarDays, Clock, ArrowLeft } from 'lucide-react';
+import { User, CalendarDays, Clock, ArrowLeft, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 
 interface BlogPost {
   id: number;
@@ -128,6 +128,57 @@ interface BlogPostPageProps {
 const BlogPostPage = ({ params }: BlogPostPageProps) => {
   const { slug } = use(params);
   const post = blogPosts.find(p => p.slug === slug);
+  
+  // Newsletter form state
+  const [email, setEmail] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  // Tự động ẩn thông báo sau 5 giây
+  useEffect(() => {
+    if (message) {
+      const timer = setTimeout(() => {
+        setMessage(null);
+      }, 5000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [message]);
+
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!email || !email.includes('@')) {
+      setMessage({ type: 'error', text: 'Vui lòng nhập email hợp lệ' });
+      return;
+    }
+
+    setIsLoading(true);
+    setMessage(null);
+
+    try {
+      const response = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setMessage({ type: 'success', text: data.message || 'Đăng ký thành công!' });
+        setEmail('');
+      } else {
+        setMessage({ type: 'error', text: data.error || 'Có lỗi xảy ra. Vui lòng thử lại.' });
+      }
+    } catch (error) {
+      setMessage({ type: 'error', text: 'Có lỗi xảy ra. Vui lòng thử lại sau.' });
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   if (!post) {
     return (
@@ -276,22 +327,50 @@ const BlogPostPage = ({ params }: BlogPostPageProps) => {
 
             {/* Newsletter Signup */}
             <div className="bg-gradient-to-r from-cyan-400 to-indigo-600 p-8 rounded-2xl text-white">
-              <h3 className="text-xl font-bold mb-3">Stay Updated</h3>
+              <h3 className="text-xl font-bold mb-3">Bắt kịp thông tin</h3>
               <p className="text-white/90 text-sm mb-6 leading-relaxed">
-                Get the latest neurotech insights delivered to your inbox.
+              Nhận xu hướng mới nhất về neurotech qua email của bạn.
               </p>
-              <form className="space-y-3">
+              <form onSubmit={handleNewsletterSubmit} className="space-y-3">
                 <input
                   type="email"
-                  placeholder="Your email address"
-                  className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 placeholder-white/60 focus:ring-2 focus:ring-white outline-none transition-all text-sm text-white"
+                  value={email || ''}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Email của bạn"
+                  disabled={isLoading}
+                  className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 placeholder-white/60 focus:ring-2 focus:ring-white outline-none transition-all text-sm text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                  required
                 />
                 <button
                   type="submit"
-                  className="w-full bg-white text-indigo-600 font-bold py-3 rounded-xl hover:bg-opacity-90 transition-all text-sm"
+                  disabled={isLoading}
+                  className="w-full bg-white text-indigo-600 font-bold py-3 rounded-xl hover:bg-opacity-90 transition-all text-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
-                  Subscribe
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Đang xử lý...</span>
+                    </>
+                  ) : (
+                    'Đăng ký'
+                  )}
                 </button>
+                {message && (
+                  <div
+                    className={`flex items-center gap-2 text-sm px-4 py-2 rounded-lg ${
+                      message.type === 'success'
+                        ? 'bg-green-500/20 text-green-100 border border-green-400/30'
+                        : 'bg-red-500/20 text-red-100 border border-red-400/30'
+                    }`}
+                  >
+                    {message.type === 'success' ? (
+                      <CheckCircle className="w-4 h-4 flex-shrink-0" />
+                    ) : (
+                      <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                    )}
+                    <span>{message.text}</span>
+                  </div>
+                )}
               </form>
             </div>
           </aside>

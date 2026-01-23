@@ -62,7 +62,7 @@ const Navigation = () => {
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <Moon className={`w-8 h-8 transition-colors duration-300 ${isScrolledPastHero ? 'text-indigo-600' : 'text-white'}`} />
-            <span className={`text-xl font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-900' : 'text-white'}`}>SleepWell</span>
+            <span className={`text-xl font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-900' : 'text-white'}`}>HAI smartlink</span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
           <a href="/" className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}>

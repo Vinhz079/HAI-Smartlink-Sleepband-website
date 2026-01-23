@@ -144,3 +144,22 @@ Nếu trả lời OK → tạo
 🎯 KẾT LUẬN (1 câu nhớ)
 
 Product tạo 1 lần – dùng lâu dài – đừng gắn giá hay campaign vào tên
+
+
+*Những thứ BẮT BUỘC để tránh Stripe khóa
+
+Cái này cực quan trọng ⚠️
+
+Trên landing page phải có:
+
+Business name
+
+Email support
+
+Refund / return policy
+
+Shipping policy (thời gian, quốc gia)
+
+Không nói mập mờ kiểu “instant delivery” cho hàng vật lý
+
+👉 80% case Stripe bị khóa là do landing page thiếu thông tin, không phải do code.

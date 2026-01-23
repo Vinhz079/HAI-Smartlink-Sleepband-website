@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
+import NewsletterForm from './NewsletterForm';
 
 const FAQSection = () => {
   const [openItems, setOpenItems] = useState<number[]>([]);
@@ -126,20 +127,28 @@ const FAQSection = () => {
 
         {/* Contact CTA */}
         <div className="text-center mt-16">
-          <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              Vẫn còn câu hỏi?
-            </h3>
-            <p className="text-gray-600 mb-6">
-              Đội ngũ hỗ trợ của chúng tôi luôn sẵn sàng giúp đỡ bạn
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-3 rounded-xl font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all duration-300">
-                Liên hệ hỗ trợ
-              </button>
-              <button className="border-2 border-indigo-200 text-indigo-600 px-8 py-3 rounded-xl font-semibold hover:bg-indigo-50 transition-all duration-300">
-                Đặt lịch tư vấn
-              </button>
+          <div
+            className="rounded-2xl p-8 relative overflow-hidden bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: "url('/images/FAQ-background.jpg')",
+              maxWidth: '1200px',
+              minHeight: '320px',       // ← thêm chiều cao tối thiểu
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            {/* Background overlay for better text readability */}
+            <div className="absolute inset-0 bg-black/30"></div>
+
+            <div className="relative z-10">
+              <h3 className="text-2xl font-bold text-white mb-4 drop-shadow-lg">
+                Vẫn còn những thắc mắc trong lòng?
+              </h3>
+              <p className="text-white mb-6 drop-shadow-md">
+                Đội ngũ hỗ trợ của chúng tôi luôn sẵn sàng giúp đỡ bạn
+              </p>
+              <NewsletterForm />
             </div>
           </div>
         </div>

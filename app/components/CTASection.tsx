@@ -1,19 +1,80 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Check, Shield, RefreshCw, Target, Minus, Plus } from 'lucide-react';
+import Link from 'next/link';
 import { useCart } from '../contexts/CartContext';
+
+type PriceApiResponse = {
+  priceId: string;
+  currency: string;
+  quantity: number;
+  amount: number;
+  totalAmount: number;
+  formatted: string;
+  formattedTotal: string;
+  availableCurrencies: string[];
+  defaultCurrency: string;
+};
 
 const CTASection = () => {
   const [quantity, setQuantity] = useState(1);
+  const [pricing, setPricing] = useState<PriceApiResponse | null>(null);
+  const [pricingError, setPricingError] = useState<string>('');
   const { addItem } = useCart();
 
   const product = {
     id: 'hai-smartlink-device',
     name: 'HAI Smartlink - Thiết bị theo dõi giấc ngủ',
-    price: 2990000, // 2.99 million VND
+    price: 2990000, // Fallback price
     image: `${process.env.NEXT_PUBLIC_DOMAIN || 'http://localhost:3000'}/images/CTA-section-product.png`
   };
+
+  useEffect(() => {
+    const controller = new AbortController();
+    
+    // Debounce API calls to reduce unnecessary requests when user changes quantity rapidly
+    const timeoutId = setTimeout(() => {
+      const load = async () => {
+        try {
+          setPricingError('');
+          if (quantity <= 0) {
+            setPricing(null);
+            return;
+          }
+
+          const params = new URLSearchParams();
+          params.set('currency', 'vnd'); // Default to VND for Vietnamese market
+          params.set('quantity', String(quantity));
+
+          const res = await fetch(`/api/price?${params.toString()}`, {
+            method: 'GET',
+            signal: controller.signal,
+            cache: 'default',
+          });
+          const data = (await res.json()) as PriceApiResponse | { error?: string };
+          if (!res.ok) {
+            setPricingError((data as any)?.error || 'Không lấy được giá.');
+            return;
+          }
+
+          const parsed = data as PriceApiResponse;
+          setPricing(parsed);
+        } catch (e: any) {
+          if (e?.name === 'AbortError') return;
+          console.error('Failed to load price:', e);
+          setPricingError('Không lấy được giá.');
+        }
+      };
+
+      load();
+    }, 200); // Debounce 200ms
+
+    return () => {
+      clearTimeout(timeoutId);
+      controller.abort();
+    };
+  }, [quantity]);
 
   const handleAddToCart = () => {
     addItem({
@@ -107,8 +168,26 @@ const CTASection = () => {
               <div className="space-y-4">
                 {/* Price Display */}
                 <div className="text-white">
-                  <p className="text-2xl font-bold">{product.price.toLocaleString('vi-VN')} VND</p>
-                  <p className="text-sm opacity-90">Giá chưa bao gồm thuế</p>
+                  <p className="text-2xl font-bold">
+                    {pricing ? (
+                      quantity > 1 ? pricing.formattedTotal : pricing.formatted
+                    ) : (
+                      quantity > 0 
+                        ? 'Đang tải giá...' 
+                        : '—'
+                    )}
+                  </p>
+                  {pricing && quantity > 1 && (
+                    <p className="text-sm opacity-75">
+                      ({pricing.formatted} × {quantity})
+                    </p>
+                  )}
+                  {pricingError && (
+                    <p className="text-sm text-red-300">{pricingError}</p>
+                  )}
+                  {!pricingError && pricing && (
+                    <p className="text-sm opacity-90">Giá đã bao gồm thuế</p>
+                  )}
                 </div>
 
                 {/* Quantity Selector */}
@@ -135,13 +214,14 @@ const CTASection = () => {
                 <div className="flex flex-col sm:flex-row gap-4">
                   <button
                     onClick={handleAddToCart}
-                    className="bg-white text-black py-3 px-8 rounded-xl font-semibold hover:bg-gray-100 transition-all hover:scale-105 whitespace-nowrap"
-                  >
+                    className="bg-white text-black py-3 px-8 rounded-xl font-semibold hover:bg-gray-100 transition-all hover:scale-105 whitespace-nowrap">
                     Thêm vào giỏ hàng
                   </button>
-                  <button className="border-2 border-white/30 text-white py-3 px-8 rounded-xl font-semibold hover:bg-white/10 transition-all whitespace-nowrap">
-                    Xem video
-                  </button>
+                  <Link href="/review">
+                    <button className="border-2 border-white/30 text-white py-3 px-8 rounded-xl font-semibold hover:bg-white/10 transition-all whitespace-nowrap">
+                      Xem video
+                    </button>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -185,14 +265,14 @@ const CTASection = () => {
         <div className="mt-20 text-center">
           <p className="text-xl text-white font-semibold mb-6 drop-shadow-md">Bạn có những câu hỏi khác ?</p>
           <div className="flex flex-wrap items-center justify-center gap-6">
-            <a href="#faq" className="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50">
+            <a href="/product/#faq" className="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50">
               Xem câu hỏi thường gặp
             </a>
-            <a href="#contact" className="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50">
+            <a href="mailto:hello@sleepwell.vn" className="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50">
               Liên hệ tư vấn
             </a>
-            <a href="#demo" className="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50">
-              Đặt lịch demo
+            <a href="/app" className="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50">
+              Tải ứng dụng
             </a>
           </div>
         </div>

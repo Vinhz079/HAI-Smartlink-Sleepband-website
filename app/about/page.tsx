@@ -213,6 +213,7 @@ export default function AboutPage() {
             src="/images/about/starfall-gif-46.gif"
             alt="Join Us"
             fill
+            unoptimized
             className="cta-background"
           />
         </div>
@@ -225,12 +226,12 @@ export default function AboutPage() {
 
       <style jsx>{`
         .about-page {
-          --primary-color: #1a365d;
+          --primary-color: #111827;
           --secondary-color: #3b82f6;
           --accent-color: #06b6d4;
-          --text-dark: #0f172a;
-          --text-light: #64748b;
-          --bg-light: #f8fafc;
+          --text-dark: #111827;
+          --text-light: #6b7280;
+          --bg-light: #f9fafb;
           --white: #ffffff;
           --gradient-primary: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
           --gradient-secondary: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+import FeaturesSection from '../components/FeaturesSection';
 
 const AppSliderPage = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -14,7 +15,7 @@ const AppSliderPage = () => {
       title: 'Tải và cài đặt',
       description: 'Tải ứng dụng và thiết lập hồ sơ cá nhân của bạn trong vài phút',
       stepNumber: '01',
-      backgroundImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAIKin_FasYw0wCQPDU_fTaEstO7Fi7yfZbJmcTYBXTHomcXGb-9J5rHYpusmYeY1GnN5UBM-LBDgbq5PWMnrLPoDyYIu5akKEv-nTJO_0Ky50EbKUFtQ9L1QV3NRIuFNgKW_ZF-7xZCLKpIJ4jtuIcQcYKW05WvdpAhZxGoNNCWud20E5RFqm2nzAiXAUxxdu_KPmdQ0LHd6rhS0Z5MXcBh6QTSLDnJOktcaXVoBCSHYSBqyqoKLq2YZXDzm9nR8qdWRYc9L422V8q',
+      backgroundImage: '/images/app/app-introduction.jpg',
       phoneContent: (
         <div className="flex flex-col items-center mt-6 w-full">
           <div className="w-20 h-20 rounded-full bg-white shadow-md flex items-center justify-center mb-6 relative">
@@ -55,11 +56,11 @@ const AppSliderPage = () => {
     {
       id: 2,
       title: 'Theo dõi giấc ngủ',
-      description: 'Đeo thiết bị hoặc đặt điện thoại cạnh giường, ứng dụng tự động theo dõi',
+      description: 'Đeo thiết bị và ứng dụng tự động theo dõi',
       stepNumber: '02',
-      backgroundImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAIKin_FasYw0wCQPDU_fTaEstO7Fi7yfZbJmcTYBXTHomcXGb-9J5rHYpusmYeY1GnN5UBM-LBDgbq5PWMnrLPoDyYIu5akKEv-nTJO_0Ky50EbKUFtQ9L1QV3NRIuFNgKW_ZF-7xZCLKpIJ4jtuIcQcYKW05WvdpAhZxGoNNCWud20E5RFqm2nzAiXAUxxdu_KPmdQ0LHd6rhS0Z5MXcBh6QTSLDnJOktcaXVoBCSHYSBqyqoKLq2YZXDzm9nR8qdWRYc9L422V8q',
+      backgroundImage: '/images/app/app-introduction.jpg',
       phoneContent: (
-        <div className="mt-12 flex flex-col items-center w-full px-6">
+        <div className="flex flex-col items-center mt-6 w-full">
           <div className="w-20 h-20 bg-indigo-500/20 rounded-full flex items-center justify-center mb-6 border border-indigo-400/30">
             <span className="material-symbols-outlined text-indigo-200 text-5xl opacity-90">dark_mode</span>
           </div>
@@ -98,16 +99,16 @@ const AppSliderPage = () => {
       title: 'Nhận thông tin',
       description: 'Xem phân tích chi tiết và nhận gợi ý cá nhân hóa từ AI',
       stepNumber: '03',
-      backgroundImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAIKin_FasYw0wCQPDU_fTaEstO7Fi7yfZbJmcTYBXTHomcXGb-9J5rHYpusmYeY1GnN5UBM-LBDgbq5PWMnrLPoDyYIu5akKEv-nTJO_0Ky50EbKUFtQ9L1QV3NRIuFNgKW_ZF-7xZCLKpIJ4jtuIcQcYKW05WvdpAhZxGoNNCWud20E5RFqm2nzAiXAUxxdu_KPmdQ0LHd6rhS0Z5MXcBh6QTSLDnJOktcaXVoBCSHYSBqyqoKLq2YZXDzm9nR8qdWRYc9L422V8q',
+      backgroundImage: '/images/app/app-introduction.jpg',
       phoneContent: (
-        <>
-          <div className="pt-4 px-5 flex justify-between items-center opacity-60">
+        <div className="flex flex-col items-center mt-6 w-full">
+          <div className="pt-4 px-5 flex justify-between items-center opacity-60 w-full">
             <span className="text-[10px] font-bold text-white">9:41</span>
             <div className="flex space-x-0.5">
               <div className="w-3 h-1.5 bg-white rounded-full"></div>
             </div>
           </div>
-          <div className="p-4 flex-1 flex flex-col space-y-4">
+          <div className="p-4 flex-1 flex flex-col space-y-4 w-full">
             <div className="glass-morphism rounded-2xl p-4 border-white/20">
               <div className="flex items-center space-x-1.5 mb-2">
                 <span className="material-symbols-outlined text-white text-lg fill-icon">auto_awesome</span>
@@ -159,7 +160,7 @@ const AppSliderPage = () => {
               </div>
             </div>
           </div>
-          <div className="h-16 glass-morphism border-t border-white/10 flex items-center justify-around px-3">
+          <div className="h-16 glass-morphism border-t border-white/10 flex items-center justify-around px-3 w-full">
             <span className="material-symbols-outlined text-white/40 text-lg">home</span>
             <span className="material-symbols-outlined text-white/40 text-lg">assessment</span>
             <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center -mt-5 shadow-lg">
@@ -168,7 +169,7 @@ const AppSliderPage = () => {
             <span className="material-symbols-outlined text-white text-lg fill-icon">insights</span>
             <span className="material-symbols-outlined text-white/40 text-lg">person</span>
           </div>
-        </>
+        </div>
       ),
       phoneBg: 'bg-gradient-to-br from-[#115e59] via-[#2dd4bf] to-[#0d9488]',
       glowColor: 'rgba(45, 212, 191, 0.25)',
@@ -210,7 +211,7 @@ const AppSliderPage = () => {
   const currentSlideData = slides[currentSlide];
 
   return (
-    <div className="min-h-screen bg-background-light dark:bg-background-dark font-sans antialiased overflow-hidden">
+    <div className="min-h-screen bg-background-light dark:bg-background-dark font-sans antialiased">
       <Navigation />
       <style jsx global>{`
         * {
@@ -361,12 +362,13 @@ const AppSliderPage = () => {
           {/* Additional Info */}
           <div className="mt-12 text-center">
             <p className="text-gray-500 text-sm md:text-base">
-              Ứng dụng miễn phí • Không cần đăng ký • Hoạt động trên mọi thiết bị
+              Miễn phí • Đăng ký nhanh• Trên mọi thiết bị
             </p>
           </div>
         </div>
       </section>
-
+      
+      {/* Introduction Section */}
       <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0 transition-opacity duration-700 ease-in-out">
@@ -377,14 +379,14 @@ const AppSliderPage = () => {
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-black/40 dark:bg-black/60"></div>
+          <div className="absolute inset-0 bg-black/10 dark:bg-black/60"></div>
         </div>
 
-        {/* Introduction Section */}
+
         <div className="relative z-10 container mx-auto px-6 lg:px-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Content */}
           <div className="max-w-xxl">
-            <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 drop-shadow-lg transition-all duration-700 ease-in-out">
+            <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 drop-shadow-lg transition-all duration-700 ease-in-out whitespace-nowrap">
               {currentSlideData.title}
             </h1>
             <p className="text-white/80 text-lg md:text-xl mb-12 max-w-lg leading-relaxed transition-all duration-700 ease-in-out">
@@ -453,8 +455,8 @@ const AppSliderPage = () => {
               key={index}
               onClick={() => setCurrentSlide(index)}
               className={`h-2 rounded-full transition-all duration-300 ${index === currentSlide
-                  ? 'w-8 bg-white'
-                  : 'w-2 bg-white/40 hover:bg-white/60'
+                ? 'w-8 bg-white'
+                : 'w-2 bg-white/40 hover:bg-white/60'
                 }`}
               aria-label={`Go to slide ${index + 1}`}
             />
@@ -462,8 +464,10 @@ const AppSliderPage = () => {
         </div>
       </section>
 
+      <FeaturesSection />
+      
       <Footer />
-    
+
     </div>
   );
 }

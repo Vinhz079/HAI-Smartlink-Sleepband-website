@@ -51,7 +51,7 @@ const TechnologySection = () => {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-b from-white to-gray-50 overflow-hidden">
+    <section id="technology" className="py-20 bg-gradient-to-b from-white to-gray-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-32">
         {/* Header */}
         <div className="text-center mb-16">
