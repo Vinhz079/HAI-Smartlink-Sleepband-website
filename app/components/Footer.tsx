@@ -164,12 +164,12 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-400 hover:text-white transition">
+                <a href="/privacy-policy" className="text-gray-400 hover:text-white transition">
                   Chính sách bảo mật
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-400 hover:text-white transition">
+                <a href="/terms" className="text-gray-400 hover:text-white transition">
                   Điều khoản dịch vụ
                 </a>
               </li>
@@ -202,13 +202,13 @@ const Footer = () => {
               </p>
             </div>
             <div className="flex flex-wrap justify-center md:justify-end gap-6 text-sm">
-              <a href="#" className="text-gray-400 hover:text-white transition">
+              <a href="/privacy-policy" className="text-gray-400 hover:text-white transition">
                 Chính sách bảo mật
               </a>
-              <a href="#" className="text-gray-400 hover:text-white transition">
+              <a href="/terms" className="text-gray-400 hover:text-white transition">
                 Điều khoản dịch vụ
               </a>
-              <a href="#" className="text-gray-400 hover:text-white transition">
+              <a href="/cookie-policy" className="text-gray-400 hover:text-white transition">
                 Chính sách cookie
               </a>
             </div>

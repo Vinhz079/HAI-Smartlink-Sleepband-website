@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Moon, ShoppingCart } from 'lucide-react';
+import { ShoppingCart } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import CartModal from './CartModal';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const Navigation = () => {
   const [isScrolledPastHero, setIsScrolledPastHero] = useState(false);
@@ -61,7 +62,13 @@ const Navigation = () => {
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <Moon className={`w-8 h-8 transition-colors duration-300 ${isScrolledPastHero ? 'text-indigo-600' : 'text-white'}`} />
+            <Image 
+              src="/images/icon-brand.png" 
+              alt="HAI Smartlink Logo" 
+              width={48} 
+              height={48} 
+              className="transition-opacity duration-300"
+            />
             <span className={`text-xl font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-900' : 'text-white'}`}>HAI smartlink</span>
           </Link>
           <div className="hidden md:flex items-center gap-8">

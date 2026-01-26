@@ -21,4 +21,14 @@ Nhập các trường trong env
 
 Chức năng: nhận mail đăng kí, quản lý nhập xuất danh sách mail, gửi mail cho người dùng, báo cáo...
 
+3. Bổ sung & chỉnh sửa
+Icon brand
+Đổi phần mô tả app: Hợp lí SEO
+Animation
 
+Ảnh ứng dụng: các bước sử dụng (Ảnh kèm phụ đề 3 bước)
+Video: review app
+Ảnh sản phẩm: ảnh mua hàng, checkout, Technology
+Link tải app
+Chỉnh sửa nội dung: các section, blog, chính sách bảo mật, pháp lí
+SEO: để sau

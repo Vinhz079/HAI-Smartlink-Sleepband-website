@@ -143,7 +143,7 @@ const FAQSection = () => {
 
             <div className="relative z-10">
               <h3 className="text-2xl font-bold text-white mb-4 drop-shadow-lg">
-                Vẫn còn những thắc mắc trong lòng?
+                Vẫn còn những thắc mắc ?
               </h3>
               <p className="text-white mb-6 drop-shadow-md">
                 Đội ngũ hỗ trợ của chúng tôi luôn sẵn sàng giúp đỡ bạn
