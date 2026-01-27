@@ -1,10 +1,68 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Heart, Wind, Moon, Activity, Move, Volume2, Eye, Target, Zap, Brain } from 'lucide-react';
 import Image from 'next/image';
 
 const TechnologySection = () => {
+  const headerRef = useRef<HTMLDivElement>(null);
+  const badgeRef = useRef<HTMLDivElement>(null);
+  const sensorsRef = useRef<HTMLDivElement>(null);
+  const deviceRef = useRef<HTMLDivElement>(null);
+  const featuresRef = useRef<HTMLDivElement>(null);
+  const specsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // Animate sensor badges individually
+            if (entry.target === sensorsRef.current) {
+              const sensorBadges = entry.target.querySelectorAll('.group');
+              sensorBadges.forEach((badge, index) => {
+                setTimeout(() => {
+                  (badge as HTMLElement).style.opacity = '1';
+                  (badge as HTMLElement).style.transform = 'scale(1)';
+                }, index * 100);
+              });
+            }
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (headerRef.current) {
+      headerRef.current.classList.add('animate-on-scroll', 'fade-up');
+      observer.observe(headerRef.current);
+    }
+    if (badgeRef.current) {
+      badgeRef.current.classList.add('animate-on-scroll', 'scale');
+      observer.observe(badgeRef.current);
+    }
+    if (sensorsRef.current) {
+      observer.observe(sensorsRef.current);
+    }
+    if (deviceRef.current) {
+      deviceRef.current.classList.add('animate-on-scroll', 'scale');
+      observer.observe(deviceRef.current);
+    }
+    if (featuresRef.current) {
+      featuresRef.current.classList.add('animate-on-scroll', 'fade-up');
+      observer.observe(featuresRef.current);
+    }
+    if (specsRef.current) {
+      specsRef.current.classList.add('animate-on-scroll', 'fade-up');
+      observer.observe(specsRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   const sensors = [
     {
       icon: <Activity className="w-6 h-6" />,
@@ -51,11 +109,11 @@ const TechnologySection = () => {
   ];
 
   return (
-    <section id="technology" className="py-20 bg-gradient-to-b from-white to-gray-50 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-32">
+    <section id="technology" className="py-12 sm:py-16 md:py-20 bg-gradient-to-b from-white to-gray-50 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-16 xl:px-32">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+        <div ref={headerRef} className="text-center mb-8 sm:mb-12 md:mb-16">
+          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-3 sm:mb-4 px-4">
             <span className="bg-gradient-to-r from-cyan-500 to-blue-500 bg-clip-text text-transparent">
               Công nghệ Nano với độ chính xác cao theo
             </span>
@@ -64,44 +122,49 @@ const TechnologySection = () => {
               thời gian thực.
             </span>
           </h2>
-          <p className="text-gray-600 max-w-3xl mx-auto">
+          <p className="text-sm sm:text-base md:text-lg text-gray-600 max-w-3xl mx-auto px-4">
             Cảm biến thông minh và AI tiên tiến được tích hợp vào thiết bị nhỏ gọn, tiện lợi
           </p>
         </div>
 
         {/* Sensors Badge */}
-        <div className="text-center mb-12">
-          <div className="inline-block bg-white rounded-2xl shadow-lg px-8 py-4 border border-gray-200">
-            <h3 className="text-2xl font-bold text-gray-900">
+        <div ref={badgeRef} className="text-center mb-8 sm:mb-12">
+          <div className="inline-block bg-white rounded-xl sm:rounded-2xl shadow-lg px-4 sm:px-6 md:px-8 py-3 sm:py-4 border border-gray-200">
+            <h3 className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold text-gray-900">
               CÔNG NGHỆ CÁM BIẾN 7 TRONG 1
             </h3>
           </div>
         </div>
 
         {/* Sensors Grid */}
-        <div className="flex flex-wrap items-center justify-center gap-8 mb-16">
+        <div ref={sensorsRef} className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-12 md:mb-16 px-4">
           {sensors.map((sensor, index) => (
             <div
               key={index}
               className="group flex flex-col items-center gap-3 cursor-pointer"
+              style={{
+                opacity: 0,
+                transform: 'scale(0.8)',
+                transition: 'opacity 0.5s ease-out, transform 0.5s ease-out'
+              }}
             >
-              <div className={`w-16 h-16 rounded-full bg-gradient-to-br ${sensor.color} p-[2px] group-hover:scale-110 transition-transform duration-300`}>
+              <div className={`w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br ${sensor.color} p-[2px] group-hover:scale-110 transition-transform duration-300 animate-float`} style={{ animationDelay: `${index * 0.1}s` }}>
                 <div className="w-full h-full bg-white rounded-full flex items-center justify-center">
-                  <div className="text-gray-600">
+                  <div className="text-gray-600 scale-75 sm:scale-90 md:scale-100">
                     {sensor.icon}
                   </div>
                 </div>
               </div>
               <div className="text-center">
-                <p className="font-semibold text-gray-900">{sensor.name}</p>
-                <p className="text-xs text-gray-500">{sensor.description}</p>
+                <p className="font-semibold text-gray-900 text-xs sm:text-sm md:text-base">{sensor.name}</p>
+                <p className="text-[10px] sm:text-xs text-gray-500">{sensor.description}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* Device Image */}
-        <div className="relative mb-16">
+        <div ref={deviceRef} className="relative mb-8 sm:mb-12 md:mb-16">
           {/* Background wave effects */}
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="absolute w-[600px] h-[600px] opacity-30">
@@ -189,15 +252,15 @@ const TechnologySection = () => {
 
         {/* AI Architecture Badge */}
         <div className="text-center">
-          <div className="inline-block bg-gradient-to-r from-gray-900 to-gray-800 text-white rounded-2xl shadow-2xl px-8 py-4">
-            <h3 className="text-xl md:text-2xl font-bold">
+          <div className="inline-block bg-gradient-to-r from-gray-900 to-gray-800 text-white rounded-xl sm:rounded-2xl shadow-2xl px-4 sm:px-6 md:px-8 py-3 sm:py-4">
+            <h3 className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold">
               KIẾN TRÚC AI THÔNG MINH
             </h3>
           </div>
         </div>
 
         {/* Features Grid */}
-        <div className="mt-16 grid md:grid-cols-3 gap-8">
+        <div ref={featuresRef} className="mt-8 sm:mt-12 md:mt-16 grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
           {[
             {
               title: 'Độ chính xác cao',
@@ -220,36 +283,33 @@ const TechnologySection = () => {
           ].map((feature, index) => (
             <div
               key={index}
-              className="bg-white rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-2xl transition-all duration-300 group"
+              className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-lg border border-gray-200 hover:shadow-2xl transition-all duration-300 group"
             >
-              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${feature.gradient} mb-4 group-hover:scale-110 transition-transform flex items-center justify-center`}>
-                {feature.icon}
+              <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br ${feature.gradient} mb-3 sm:mb-4 group-hover:scale-110 transition-transform flex items-center justify-center`}>
+                <div className="scale-75 sm:scale-90 md:scale-100">{feature.icon}</div>
               </div>
-              <h4 className="text-lg font-bold text-gray-900 mb-2">{feature.title}</h4>
-              <p className="text-gray-600">{feature.description}</p>
+              <h4 className="text-base sm:text-lg font-bold text-gray-900 mb-2">{feature.title}</h4>
+              <p className="text-sm sm:text-base text-gray-600">{feature.description}</p>
             </div>
           ))}
         </div>
 
         {/* Technical Specs */}
-        <div className="mt-16 bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 border border-gray-200">
-          {/* <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">
+        <div ref={specsRef} className="mt-8 sm:mt-12 md:mt-16 bg-gradient-to-br from-gray-50 to-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 border border-gray-200">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-cyan-400 mb-4 sm:mb-6 md:mb-8 flex justify-center">
             Thông số kỹ thuật
-          </h3> */}
-          <h2 className="text-4xl font-bold text-cyan-400 mb-8 flex justify-center">
-        Thông số kỹ thuật
-      </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {[
               { label: 'Thời lượng pin', value: '7-10 ngày', icon: '🔋' },
               { label: 'Thời gian sạc', value: '2 giờ', icon: '⚡' },
               { label: 'Trọng lượng', value: '45g', icon: '⚖️' },
               { label: 'Chống nước', value: 'IPX5', icon: '💧' }
             ].map((spec, index) => (
-              <div key={index} className="text-center p-4 bg-white rounded-xl border border-gray-100">
-                <div className="text-3xl mb-2">{spec.icon}</div>
-                <div className="text-sm text-gray-600 mb-1">{spec.label}</div>
-                <div className="text-lg font-bold text-gray-900">{spec.value}</div>
+              <div key={index} className="text-center p-3 sm:p-4 bg-white rounded-lg sm:rounded-xl border border-gray-100">
+                <div className="text-2xl sm:text-3xl mb-2">{spec.icon}</div>
+                <div className="text-xs sm:text-sm text-gray-600 mb-1">{spec.label}</div>
+                <div className="text-base sm:text-lg font-bold text-gray-900">{spec.value}</div>
               </div>
             ))}
           </div>

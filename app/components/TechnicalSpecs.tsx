@@ -74,7 +74,7 @@ export default function TechnicalSpecs() {
   const rightColumnSpecs = specs.slice(Math.ceil(specs.length / 2));
 
   return (
-    <section className="relative w-full min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 px-32 py-16">
+    <section className="relative w-full min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 px-4 sm:px-6 md:px-8 lg:px-16 xl:px-32 py-8 sm:py-12 md:py-16">
       {/* Decorative background elements */}
       <div className="absolute inset-0 overflow-hidden opacity-40">
         <div className="absolute -top-20 -right-20 w-96 h-96 bg-blue-200 rounded-full blur-3xl" />
@@ -83,34 +83,34 @@ export default function TechnicalSpecs() {
 
       <div className="relative max-w-7xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold font-sans text-slate-900 mb-4 leading-tight">
+        <div className="text-center mb-8 sm:mb-10 md:mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold font-sans text-slate-900 mb-3 sm:mb-4 leading-tight px-4">
             Thông Số Kỹ Thuật <br className="hidden md:block" />
             HAI Smartlink
           </h2>
-          <div className="h-1 w-24 mx-auto bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mt-6" />
+          <div className="h-1 w-16 sm:w-20 md:w-24 mx-auto bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mt-4 sm:mt-6" />
         </div>
 
         {/* Technical Specs Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
           {/* Left Column */}
-          <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+          <div className="bg-white rounded-xl sm:rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
             <div className="divide-y divide-slate-200">
               {leftColumnSpecs.map((spec, index) => (
                 <div
                   key={`left-${spec.label.replace(/\s+/g, '-').toLowerCase()}-${index}`}
                   className="hover:bg-slate-50 transition-colors duration-200"
                 >
-                  <div className="p-6">
-                    <div className="flex flex-col gap-3">
-                      <h3 className="text-lg font-semibold text-slate-900">
+                  <div className="p-4 sm:p-5 md:p-6">
+                    <div className="flex flex-col gap-2 sm:gap-3">
+                      <h3 className="text-base sm:text-lg font-semibold text-slate-900">
                         {spec.label}
                       </h3>
-                      <div className="space-y-2">
+                      <div className="space-y-1 sm:space-y-2">
                         {spec.values.map((value, valueIndex) => (
                           <div
                             key={valueIndex}
-                            className="text-slate-600 leading-relaxed"
+                            className="text-sm sm:text-base text-slate-600 leading-relaxed"
                           >
                             {value}
                           </div>
@@ -124,23 +124,23 @@ export default function TechnicalSpecs() {
           </div>
 
           {/* Right Column */}
-          <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+          <div className="bg-white rounded-xl sm:rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
             <div className="divide-y divide-slate-200">
               {rightColumnSpecs.map((spec, index) => (
                 <div
                   key={`right-${spec.label.replace(/\s+/g, '-').toLowerCase()}-${index}`}
                   className="hover:bg-slate-50 transition-colors duration-200"
                 >
-                  <div className="p-6">
-                    <div className="flex flex-col gap-3">
-                      <h3 className="text-lg font-semibold text-slate-900">
+                  <div className="p-4 sm:p-5 md:p-6">
+                    <div className="flex flex-col gap-2 sm:gap-3">
+                      <h3 className="text-base sm:text-lg font-semibold text-slate-900">
                         {spec.label}
                       </h3>
-                      <div className="space-y-2">
+                      <div className="space-y-1 sm:space-y-2">
                         {spec.values.map((value, valueIndex) => (
                           <div
                             key={valueIndex}
-                            className="text-slate-600 leading-relaxed"
+                            className="text-sm sm:text-base text-slate-600 leading-relaxed"
                           >
                             {value}
                           </div>
@@ -155,8 +155,8 @@ export default function TechnicalSpecs() {
         </div>
 
         {/* Bottom Note */}
-        <div className="mt-8 text-center">
-          <p className="text-slate-600 text-sm">
+        <div className="mt-6 sm:mt-8 text-center px-4">
+          <p className="text-slate-600 text-xs sm:text-sm">
             * Thông số kỹ thuật có thể thay đổi theo phiên bản phần mềm
           </p>
         </div>

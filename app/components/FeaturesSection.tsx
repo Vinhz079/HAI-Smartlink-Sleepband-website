@@ -1,10 +1,44 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Moon, Heart, Brain, Bell, Trophy, Sparkles, TestTube, Pill, Gamepad2, MessageCircleHeart, Play } from 'lucide-react';
 
 const FeaturesSection = () => {
   const [activeFeature, setActiveFeature] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const featuresListRef = useRef<HTMLDivElement>(null);
+  const mockupRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (headerRef.current) {
+      headerRef.current.classList.add('animate-on-scroll', 'fade-up');
+      observer.observe(headerRef.current);
+    }
+    if (featuresListRef.current) {
+      featuresListRef.current.classList.add('animate-on-scroll', 'fade-left');
+      observer.observe(featuresListRef.current);
+    }
+    if (mockupRef.current) {
+      mockupRef.current.classList.add('animate-on-scroll', 'fade-right');
+      observer.observe(mockupRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   const features = [
     {
@@ -343,45 +377,45 @@ const FeaturesSection = () => {
   ];
 
   return (
-    <section id="features" className="py-20 bg-gradient-to-b from-white to-gray-50">
-      <div className="max-w-7xl mx-auto px-32">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+    <section id="features" ref={sectionRef} className="py-12 sm:py-16 md:py-20 bg-gradient-to-b from-white to-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-16 xl:px-32">
+        <div ref={headerRef} className="text-center mb-8 sm:mb-12 md:mb-16">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">
             Tính năng vượt trội
           </h2>
-          <p className="text-xl text-gray-600">
+          <p className="text-base sm:text-lg md:text-xl text-gray-600 px-4">
             Mọi thứ bạn cần cho một giấc ngủ hoàn hảo
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
+        <div className="grid lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12 items-start">
           {/* Feature List */}
-          <div className="space-y-3 lg:sticky lg:top-24">
+          <div ref={featuresListRef} className="space-y-2 sm:space-y-3 lg:sticky lg:top-24">
             {features.map((feature, index) => (
               <button
                 key={index}
                 onClick={() => setActiveFeature(index)}
-                className={`w-full text-left p-6 rounded-2xl transition-all ${
+                className={`w-full text-left p-4 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl transition-all duration-300 transform hover:scale-[1.02] ${
                   activeFeature === index
-                    ? 'bg-gradient-to-r from-indigo-50 to-purple-50 border-2 border-indigo-200 shadow-lg'
-                    : 'bg-white border border-gray-200 hover:border-gray-300'
+                    ? 'bg-gradient-to-r from-indigo-50 to-purple-50 border-2 border-indigo-200 shadow-lg scale-[1.02]'
+                    : 'bg-white border border-gray-200 hover:border-gray-300 hover:shadow-md'
                 }`}
               >
                 <div className="flex items-start gap-4">
-                  <div className={`p-3 rounded-xl ${
+                  <div className={`p-2 sm:p-3 rounded-lg sm:rounded-xl transition-all duration-300 flex-shrink-0 ${
                     activeFeature === index
-                      ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white'
+                      ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white scale-110'
                       : 'bg-gray-100 text-gray-600'
                   }`}>
-                    {feature.icon}
+                    <div className="w-5 h-5 sm:w-6 sm:h-6">{feature.icon}</div>
                   </div>
-                  <div className="flex-1">
-                    <h3 className={`text-lg font-semibold mb-2 ${
+                  <div className="flex-1 min-w-0">
+                    <h3 className={`text-base sm:text-lg font-semibold mb-1 sm:mb-2 transition-colors ${
                       activeFeature === index ? 'text-gray-900' : 'text-gray-700'
                     }`}>
                       {feature.title}
                     </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                       {feature.description}
                     </p>
                   </div>
@@ -391,9 +425,11 @@ const FeaturesSection = () => {
           </div>
 
           {/* Feature Mockup */}
-          <div className="lg:sticky lg:top-24">
-            <div className="transition-all duration-500">
-              {features[activeFeature].mockup}
+          <div ref={mockupRef} className="lg:sticky lg:top-24 mt-6 lg:mt-0">
+            <div className="transition-all duration-500 transform hover:scale-[1.02]">
+              <div className="scale-90 sm:scale-95 md:scale-100">
+                {features[activeFeature].mockup}
+              </div>
             </div>
           </div>
         </div>

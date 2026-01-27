@@ -11,6 +11,7 @@ const Navigation = () => {
   const [isScrolledPastHero, setIsScrolledPastHero] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isProcessingBuyNow, setIsProcessingBuyNow] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { state } = useCart();
 
   const handleBuyNow = async () => {
@@ -59,7 +60,7 @@ const Navigation = () => {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 backdrop-blur-lg z-50 transition-all duration-300 ${isScrolledPastHero ? 'bg-white/90 border-b border-gray-100' : 'bg-transparent border-transparent'}`}>
-      <div className="max-w-7xl mx-auto px-6 py-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <Image 
@@ -68,8 +69,9 @@ const Navigation = () => {
               width={48} 
               height={48} 
               className="transition-opacity duration-300"
+              style={{ width: '48px', height: '48px' }}
             />
-            <span className={`text-xl font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-900' : 'text-white'}`}>HAI smartlink</span>
+            <span className={`text-lg sm:text-xl font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-900' : 'text-white'}`}>HAI smartlink</span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
           <a href="/" className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}>
@@ -112,7 +114,7 @@ const Navigation = () => {
             <button
               onClick={handleBuyNow}
               disabled={isProcessingBuyNow}
-              className="bg-white text-gray-900 px-6 py-2.5 rounded-full font-semibold border border-gray-300 hover:bg-gray-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-white text-gray-900 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full font-semibold border border-gray-300 hover:bg-gray-50 transition disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
             >
               {isProcessingBuyNow ? 'Đang xử lý...' : 'Mua ngay'}
             </button>
@@ -136,13 +138,84 @@ const Navigation = () => {
                 </span>
               )}
             </button>
-            <button className={`p-2 transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600' : 'text-white'}`}>
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
+            <button 
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className={`p-2 transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600' : 'text-white'}`}
+              aria-label="Toggle menu"
+            >
+              {isMobileMenuOpen ? (
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              ) : (
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              )}
             </button>
           </div>
         </div>
+        
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden mt-4 pb-4 border-t border-white/20 pt-4">
+            <div className="flex flex-col gap-4">
+              <a 
+                href="/" 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}
+              >
+                Trang chủ
+              </a>
+              <a 
+                href="/product" 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}
+              >
+                Sản phẩm
+              </a>
+              <Link 
+                href="/app" 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}
+              >
+                Ứng dụng
+              </Link>
+              <a 
+                href="/review" 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}
+              >
+                Review
+              </a>
+              <a 
+                href="/blog" 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}
+              >
+                Blog
+              </a>
+              <a 
+                href="/about" 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`font-bold transition-colors duration-300 ${isScrolledPastHero ? 'text-gray-600 hover:text-gray-900' : 'text-white hover:text-white/80'}`}
+              >
+                Giới thiệu
+              </a>
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsMobileMenuOpen(false);
+                  handleBuyNow();
+                }}
+                disabled={isProcessingBuyNow}
+                className="bg-white text-gray-900 px-6 py-2.5 rounded-full font-semibold border border-gray-300 hover:bg-gray-50 transition disabled:opacity-50 disabled:cursor-not-allowed text-center mt-2"
+              >
+                {isProcessingBuyNow ? 'Đang xử lý...' : 'Mua ngay'}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       <CartModal isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />

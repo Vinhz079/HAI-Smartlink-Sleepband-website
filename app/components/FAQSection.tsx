@@ -79,30 +79,30 @@ const FAQSection = () => {
   ];
 
   return (
-    <section id="faq" className="py-20 bg-white">
-      <div className="max-w-4xl mx-auto px-6">
+    <section id="faq" className="py-12 sm:py-16 md:py-20 bg-white">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+        <div className="text-center mb-8 sm:mb-12 md:mb-16">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">
             Câu hỏi thường gặp
           </h2>
-          <p className="text-xl text-gray-600">
+          <p className="text-base sm:text-lg md:text-xl text-gray-600 px-4">
             Tìm hiểu thêm về HAI Smartlink và cách nó có thể giúp bạn
           </p>
         </div>
 
         {/* FAQ Items */}
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           {faqs.map((faq, index) => (
             <div
               key={index}
-              className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden"
+              className="bg-white border border-gray-200 rounded-xl sm:rounded-2xl shadow-sm overflow-hidden"
             >
               <button
                 onClick={() => toggleItem(index)}
-                className="w-full text-left p-6 hover:bg-gray-50 transition-colors duration-200 flex items-center justify-between"
+                className="w-full text-left p-4 sm:p-5 md:p-6 hover:bg-gray-50 transition-colors duration-200 flex items-center justify-between gap-4"
               >
-                <h3 className="text-lg font-semibold text-gray-900 pr-4">
+                <h3 className="text-base sm:text-lg font-semibold text-gray-900 pr-2 sm:pr-4">
                   {faq.question}
                 </h3>
                 <div className="flex-shrink-0">
@@ -115,8 +115,8 @@ const FAQSection = () => {
               </button>
 
               {openItems.includes(index) && (
-                <div className="px-6 pb-6 border-t border-gray-100">
-                  <p className="text-gray-700 leading-relaxed pt-4">
+                <div className="px-4 sm:px-5 md:px-6 pb-4 sm:pb-5 md:pb-6 border-t border-gray-100">
+                  <p className="text-sm sm:text-base text-gray-700 leading-relaxed pt-3 sm:pt-4">
                     {faq.answer}
                   </p>
                 </div>
@@ -126,13 +126,13 @@ const FAQSection = () => {
         </div>
 
         {/* Contact CTA */}
-        <div className="text-center mt-16">
+        <div className="text-center mt-8 sm:mt-12 md:mt-16">
           <div
-            className="rounded-2xl p-8 relative overflow-hidden bg-cover bg-center bg-no-repeat"
+            className="rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 relative overflow-hidden bg-cover bg-center bg-no-repeat mx-auto"
             style={{
               backgroundImage: "url('/images/FAQ-background.jpg')",
               maxWidth: '1200px',
-              minHeight: '320px',       // ← thêm chiều cao tối thiểu
+              minHeight: '280px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -141,11 +141,11 @@ const FAQSection = () => {
             {/* Background overlay for better text readability */}
             <div className="absolute inset-0 bg-black/30"></div>
 
-            <div className="relative z-10">
-              <h3 className="text-2xl font-bold text-white mb-4 drop-shadow-lg">
+            <div className="relative z-10 px-4">
+              <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4 drop-shadow-lg">
                 Vẫn còn những thắc mắc ?
               </h3>
-              <p className="text-white mb-6 drop-shadow-md">
+              <p className="text-sm sm:text-base text-white mb-4 sm:mb-6 drop-shadow-md">
                 Đội ngũ hỗ trợ của chúng tôi luôn sẵn sàng giúp đỡ bạn
               </p>
               <NewsletterForm />

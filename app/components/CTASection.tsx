@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Check, Shield, RefreshCw, Target, Minus, Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useCart } from '../contexts/CartContext';
@@ -22,6 +22,53 @@ const CTASection = () => {
   const [pricing, setPricing] = useState<PriceApiResponse | null>(null);
   const [pricingError, setPricingError] = useState<string>('');
   const { addItem } = useCart();
+  const headerRef = useRef<HTMLDivElement>(null);
+  const productRef = useRef<HTMLDivElement>(null);
+  const badgesRef = useRef<HTMLDivElement>(null);
+  const faqRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // Animate trust badges individually
+            if (entry.target === badgesRef.current) {
+              const badgeCards = entry.target.querySelectorAll('.flex');
+              badgeCards.forEach((badge, index) => {
+                setTimeout(() => {
+                  (badge as HTMLElement).style.opacity = '1';
+                  (badge as HTMLElement).style.transform = 'translateY(0)';
+                }, index * 150);
+              });
+            }
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (headerRef.current) {
+      headerRef.current.classList.add('animate-on-scroll', 'fade-up');
+      observer.observe(headerRef.current);
+    }
+    if (productRef.current) {
+      productRef.current.classList.add('animate-on-scroll', 'scale');
+      observer.observe(productRef.current);
+    }
+    if (badgesRef.current) {
+      observer.observe(badgesRef.current);
+    }
+    if (faqRef.current) {
+      faqRef.current.classList.add('animate-on-scroll', 'fade-up');
+      observer.observe(faqRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   const product = {
     id: 'hai-smartlink-device',
@@ -103,20 +150,20 @@ const CTASection = () => {
       {/* Background overlay for better text readability */}
       <div className="absolute inset-0 bg-black/30"></div>
 
-      <div className="max-w-6xl mx-auto px-32 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 lg:px-16 xl:px-32 relative z-10">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 drop-shadow-lg">
+        <div ref={headerRef} className="text-center mb-8 sm:mb-12 md:mb-16">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-4 sm:mb-6 drop-shadow-lg">
             Sẵn sàng cải thiện giấc ngủ?
           </h2>
-          <p className="text-xl md:text-2xl text-white/95 max-w-3xl mx-auto drop-shadow-md">
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-white/95 max-w-3xl mx-auto drop-shadow-md px-4">
             Tham gia cùng hàng nghìn người dùng đã cải thiện chất lượng cuộc sống của họ
           </p>
         </div>
 
         {/* Product Introduction Section */}
-        <div className="bg-black/20 backdrop-blur-md rounded-3xl p-8 md:p-12 max-w-5xl mx-auto shadow-2xl border border-white/10">
-          <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div ref={productRef} className="bg-black/20 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 lg:p-12 max-w-5xl mx-auto shadow-2xl border border-white/10">
+          <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
             {/* Product Image */}
             <div className="order-2 md:order-1">
               <div className="relative">
@@ -131,14 +178,14 @@ const CTASection = () => {
 
             {/* Product Description */}
             <div className="order-1 md:order-2 text-white">
-              <h3 className="text-3xl md:text-4xl font-bold mb-6">
+              <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6">
                 HAI Smartlink - Thiết bị theo dõi giấc ngủ
               </h3>
-              <p className="text-lg text-white/90 mb-6">
+              <p className="text-sm sm:text-base md:text-lg text-white/90 mb-4 sm:mb-6">
                 Thiết bị đeo tiên tiến tích hợp công nghệ EMG/sEMG để theo dõi và phân tích giấc ngủ chi tiết, giúp bạn hiểu rõ hơn về chất lượng giấc ngủ của mình.
               </p>
 
-              <div className="space-y-4 mb-8">
+              <div className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
                 <div className="flex items-start gap-3">
                   <div className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Check className="w-4 h-4 text-white" />
@@ -168,7 +215,7 @@ const CTASection = () => {
               <div className="space-y-4">
                 {/* Price Display */}
                 <div className="text-white">
-                  <p className="text-2xl font-bold">
+                  <p className="text-xl sm:text-2xl font-bold">
                     {pricing ? (
                       quantity > 1 ? pricing.formattedTotal : pricing.formatted
                     ) : (
@@ -229,49 +276,58 @@ const CTASection = () => {
         </div>
 
         {/* Trust badges */}
-        <div className="mt-16 grid md:grid-cols-3 gap-8 text-white">
-          <div className="flex items-center gap-4 bg-white/15 backdrop-blur-lg rounded-2xl p-6 shadow-xl border border-white/20 hover:bg-white/20 transition-all duration-300">
-            <div className="w-14 h-14 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
-              <Shield className="w-7 h-7 text-white" />
+        <div ref={badgesRef} className="mt-8 sm:mt-12 md:mt-16 grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8 text-white">
+          <div 
+            className="flex items-center gap-3 sm:gap-4 bg-white/15 backdrop-blur-lg rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-xl border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
+            style={{ opacity: 0, transform: 'translateY(20px)', transition: 'opacity 0.6s ease-out, transform 0.6s ease-out' }}
+          >
+            <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
+              <Shield className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
             </div>
             <div>
-              <p className="font-bold text-white text-lg mb-1">Bảo mật tuyệt đối</p>
-              <p className="text-sm text-white/90">Dữ liệu được mã hóa end-to-end</p>
+              <p className="font-bold text-white text-base sm:text-lg mb-1">Bảo mật tuyệt đối</p>
+              <p className="text-xs sm:text-sm text-white/90">Dữ liệu được mã hóa end-to-end</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 bg-white/15 backdrop-blur-lg rounded-2xl p-6 shadow-xl border border-white/20 hover:bg-white/20 transition-all duration-300">
-            <div className="w-14 h-14 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
-              <RefreshCw className="w-7 h-7 text-white" />
+          <div 
+            className="flex items-center gap-3 sm:gap-4 bg-white/15 backdrop-blur-lg rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-xl border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
+            style={{ opacity: 0, transform: 'translateY(20px)', transition: 'opacity 0.6s ease-out, transform 0.6s ease-out' }}
+          >
+            <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
+              <RefreshCw className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
             </div>
             <div>
-              <p className="font-bold text-white text-lg mb-1">Hoàn tiền 100%</p>
-              <p className="text-sm text-white/90">Nếu không hài lòng trong 30 ngày</p>
+              <p className="font-bold text-white text-base sm:text-lg mb-1">Hoàn tiền 100%</p>
+              <p className="text-xs sm:text-sm text-white/90">Nếu không hài lòng trong 30 ngày</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 bg-white/15 backdrop-blur-lg rounded-2xl p-6 shadow-xl border border-white/20 hover:bg-white/20 transition-all duration-300">
-            <div className="w-14 h-14 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
-              <Target className="w-7 h-7 text-white" />
+          <div 
+            className="flex items-center gap-3 sm:gap-4 bg-white/15 backdrop-blur-lg rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-xl border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
+            style={{ opacity: 0, transform: 'translateY(20px)', transition: 'opacity 0.6s ease-out, transform 0.6s ease-out' }}
+          >
+            <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
+              <Target className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
             </div>
             <div>
-              <p className="font-bold text-white text-lg mb-1">Kết quả rõ ràng</p>
-              <p className="text-sm text-white/90">Cải thiện giấc ngủ sau 2 tuần</p>
+              <p className="font-bold text-white text-base sm:text-lg mb-1">Kết quả rõ ràng</p>
+              <p className="text-xs sm:text-sm text-white/90">Cải thiện giấc ngủ sau 2 tuần</p>
             </div>
           </div>
         </div>
 
         {/* FAQ quick links */}
-        <div className="mt-20 text-center">
-          <p className="text-xl text-white font-semibold mb-6 drop-shadow-md">Bạn có những câu hỏi khác ?</p>
-          <div className="flex flex-wrap items-center justify-center gap-6">
-            <a href="/product/#faq" className="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50">
+        <div ref={faqRef} className="mt-12 sm:mt-16 md:mt-20 text-center">
+          <p className="text-lg sm:text-xl text-white font-semibold mb-4 sm:mb-6 drop-shadow-md px-4">Bạn có những câu hỏi khác ?</p>
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 md:gap-6 px-4">
+            <a href="/product/#faq" className="bg-white/20 backdrop-blur-sm text-white px-4 sm:px-6 py-2 sm:py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50 text-sm sm:text-base w-full sm:w-auto text-center">
               Xem câu hỏi thường gặp
             </a>
-            <a href="mailto:hello@sleepwell.vn" className="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50">
+            <a href="mailto:hello@sleepwell.vn" className="bg-white/20 backdrop-blur-sm text-white px-4 sm:px-6 py-2 sm:py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50 text-sm sm:text-base w-full sm:w-auto text-center">
               Liên hệ tư vấn
             </a>
-            <a href="/app" className="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50">
+            <a href="/app" className="bg-white/20 backdrop-blur-sm text-white px-4 sm:px-6 py-2 sm:py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30 hover:border-white/50 text-sm sm:text-base w-full sm:w-auto text-center">
               Tải ứng dụng
             </a>
           </div>

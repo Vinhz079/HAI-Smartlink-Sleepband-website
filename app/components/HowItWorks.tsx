@@ -1,10 +1,54 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Moon, Heart, Brain, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 
 const HowItWorks = () => {
+  const headerRef = useRef<HTMLDivElement>(null);
+  const stepsRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // Animate step cards individually
+            if (entry.target === stepsRef.current) {
+              const stepCards = entry.target.querySelectorAll('.group');
+              stepCards.forEach((card, index) => {
+                setTimeout(() => {
+                  (card as HTMLElement).style.opacity = '1';
+                  (card as HTMLElement).style.transform = 'translateY(0)';
+                }, index * 200);
+              });
+            }
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (headerRef.current) {
+      headerRef.current.classList.add('animate-on-scroll', 'fade-up');
+      observer.observe(headerRef.current);
+    }
+    if (stepsRef.current) {
+      stepsRef.current.classList.add('animate-on-scroll', 'fade-up');
+      observer.observe(stepsRef.current);
+    }
+    if (ctaRef.current) {
+      ctaRef.current.classList.add('animate-on-scroll', 'scale');
+      observer.observe(ctaRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   const steps = [
     {
       step: '01',
@@ -63,43 +107,51 @@ const HowItWorks = () => {
           backgroundRepeat: 'no-repeat'
         }}
       ></div>
-      <div className="max-w-7xl mx-auto px-32 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-lg">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-16 xl:px-32 relative z-10">
+        <div ref={headerRef} className="text-center mb-8 sm:mb-12 md:mb-16">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 drop-shadow-lg">
             Cách hoạt động
           </h2>
-          <p className="text-xl text-blue-100 drop-shadow-md">
+          <p className="text-base sm:text-lg md:text-xl text-blue-100 drop-shadow-md px-4">
             Đơn giản, thông minh và hiệu quả
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div ref={stepsRef} className="grid md:grid-cols-3 gap-6 md:gap-8">
           {steps.map((item, index) => (
-            <div key={index} className="relative group">
-              <div className="bg-white bg-opacity-95 backdrop-blur-sm p-8 rounded-2xl border border-white border-opacity-20 h-full hover:shadow-xl transition-all duration-300">
+            <div 
+              key={index} 
+              className="relative group"
+              style={{ 
+                animationDelay: `${index * 0.2}s`,
+                opacity: 0,
+                transform: 'translateY(30px)'
+              }}
+            >
+              <div className="bg-white bg-opacity-95 backdrop-blur-sm p-4 sm:p-6 md:p-8 rounded-xl sm:rounded-2xl border border-white border-opacity-20 h-full hover:shadow-xl transition-all duration-300 transform hover:scale-105">
                 {/* Step number */}
-                <div className="text-5xl font-bold text-black-100 mb-4">{item.step}</div>
+                <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-black-100 mb-3 sm:mb-4">{item.step}</div>
 
                 {/* Image */}
-                <div className="mb-6">
+                <div className="mb-6 overflow-hidden rounded-xl">
                   <Image
                     src={`/images/how-it-work-${index + 1}.jpg`}
                     alt={item.title}
                     width={400}
                     height={300}
-                    className="rounded-xl w-full h-auto"
+                    className="rounded-xl w-full h-auto transition-transform duration-500 group-hover:scale-110"
                   />
                 </div>
 
                 {/* Content */}
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{item.description}</p>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3">{item.title}</h3>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">{item.description}</p>
               </div>
 
               {/* Arrow connector */}
               {index < 2 && (
-                <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2 z-10">
-                  <ChevronRight className="w-8 h-8 text-blue-600" />
+                <div className="hidden lg:block absolute top-1/2 -right-4 transform -translate-y-1/2 z-10 animate-float">
+                  <ChevronRight className="w-6 md:w-8 h-6 md:h-8 text-blue-600" />
                 </div>
               )}
             </div>
@@ -107,15 +159,15 @@ const HowItWorks = () => {
         </div>
 
         {/* Additional visual element */}
-        <div className="mt-16 bg-gradient-to-r from-blue-50 via-cyan-50 to-teal-50 rounded-3xl p-12 text-center">
-          <h3 className="text-2xl font-bold text-gray-900 mb-4">
+        <div ref={ctaRef} className="mt-8 sm:mt-12 md:mt-16 bg-gradient-to-r from-blue-50 via-cyan-50 to-teal-50 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 text-center">
+          <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4 px-4">
             Và còn nhiều tính năng khác đang chờ bạn khám phá!
           </h3>
-          <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 max-w-2xl mx-auto px-4">
             Từ phân tích chi tiết giấc ngủ đến trợ lý AI thông minh, SleepWell đồng hành cùng bạn mỗi đêm
           </p>
           <a href="#technology">
-          <button className="bg-black text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transition hover:scale-105">
+          <button className="bg-black text-white px-6 sm:px-8 py-2 sm:py-3 rounded-full font-semibold hover:shadow-lg transition-all hover:scale-105 text-sm sm:text-base">
             Khám phá ngay
           </button>
           </a>

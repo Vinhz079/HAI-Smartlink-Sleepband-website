@@ -60,6 +60,9 @@ const NewsletterForm = () => {
           <div className="flex gap-3">
             <input
               type="email"
+              id="email"
+name="email"
+autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email của bạn"
